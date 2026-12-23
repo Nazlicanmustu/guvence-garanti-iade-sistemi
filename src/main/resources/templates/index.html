@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Güvence</title>
+</head>
+<h2>Sistemdeki firmalar</h2>
+<ul>
+    <li th:each="firma : ${firmalar}" th:text="${firma.ad}"></li>
+</ul>
+<body>
+<h1>Güvence'ye hoş geldiniz</h1>
+<p>Farklı firmalardan aldığınız ürünleri ve garanti bilgilerini
+    tek yerden takip edebileceksiniz.</p>
+<p>İade, değişim ve onarım talepleri için hazırladığımız
+    uygulamanın ilk sayfası.</p>
+<h2>Ürün ekle</h2>
+<form action="/urunler" method="post">
+    <p>
+        <label>Ürün adı:
+            <input type="text" name="ad" required>
+        </label>
+    </p>
+    <p>
+        <label>Satın alma tarihi:
+            <input type="date" name="satinAlmaTarihi" required>
+        </label>
+    </p>
+    <p>
+        <label>Garanti bitiş tarihi:
+            <input type="date" name="garantiBitisTarihi" required>
+        </label>
+    </p>
+    <p>
+        <label>Firma:
+            <select name="firmaId" required>
+                <option value="">Firma seçin</option>
+                <option th:each="firma : ${firmalar}"
+                        th:value="${firma.id}"
+                        th:text="${firma.ad}"></option>
+            </select>
+        </label>
+    </p>
+    <button type="submit">Ürünü kaydet</button>
+</form>
+
+<h2>Kayıtlı ürünler</h2>
+<ul>
+    <li th:each="urun : ${urunler}">
+        <span th:text="${urun.ad}"></span> —
+        <span th:text="${urun.firma.ad}"></span> —
+        Garanti bitişi: <span th:text="${urun.garantiBitisTarihi}"></span>
+    </li>
+</ul>
+</body>
+</html>
