@@ -4,18 +4,22 @@
     <meta charset="UTF-8">
     <title>Güvence</title>
 </head>
+<body>
+<h1>Güvence'ye hoş geldiniz</h1>
+
+<p><a th:href="@{/talepler}">Taleplerim</a></p>
+
 <h2>Sistemdeki firmalar</h2>
 <ul>
     <li th:each="firma : ${firmalar}" th:text="${firma.ad}"></li>
 </ul>
-<body>
-<h1>Güvence'ye hoş geldiniz</h1>
-<p>Farklı firmalardan aldığınız ürünleri ve garanti bilgilerini
-    tek yerden takip edebileceksiniz.</p>
-<p>İade, değişim ve onarım talepleri için hazırladığımız
-    uygulamanın ilk sayfası.</p>
+
 <h2>Ürün ekle</h2>
-<form action="/urunler" method="post">
+<p th:if="${param.hata}" style="color: red;">
+    Tarihleri kontrol edin: satın alma tarihi gelecekte olamaz,
+    garanti bitişi satın almadan önce olamaz.
+</p>
+<form th:action="@{/urunler}" method="post">
     <p>
         <label>Ürün adı:
             <input type="text" name="ad" required>
@@ -44,13 +48,18 @@
     <button type="submit">Ürünü kaydet</button>
 </form>
 
-<h2>Kayıtlı ürünler</h2>
+<h2>Ürünlerim</h2>
 <ul>
     <li th:each="urun : ${urunler}">
         <span th:text="${urun.ad}"></span> —
         <span th:text="${urun.firma.ad}"></span> —
-        Garanti bitişi: <span th:text="${urun.garantiBitisTarihi}"></span>
+        Garanti bitişi: <span th:text="${urun.garantiBitisTarihi}"></span> —
+        <span th:text="${urun.garantiAktif ? 'Garanti devam ediyor' : 'Garanti süresi doldu'}"></span>
     </li>
 </ul>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Çıkış yap</button>
+</form>
 </body>
 </html>

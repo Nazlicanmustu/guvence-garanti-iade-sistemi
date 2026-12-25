@@ -1,4 +1,4 @@
-package com.nazlicanmustu.guvence;
+package com.nazlicanmustu.guvence.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -23,6 +23,9 @@ public class Urun {
     @JoinColumn(name = "firma_id")
     private Firma firma;
 
+    @ManyToOne
+    @JoinColumn(name = "kullanici_id")
+    private Kullanici kullanici;
     protected Urun() {
     }
 
@@ -39,4 +42,14 @@ public class Urun {
     public LocalDate getSatinAlmaTarihi() { return satinAlmaTarihi; }
     public LocalDate getGarantiBitisTarihi() { return garantiBitisTarihi; }
     public Firma getFirma() { return firma; }
+    public boolean isGarantiAktif() {
+        return garantiBitisTarihi != null && !garantiBitisTarihi.isBefore(LocalDate.now());
+    }
+    public Kullanici getKullanici() {
+        return kullanici;
+    }
+
+    public void setKullanici(Kullanici kullanici) {
+        this.kullanici = kullanici;
+    }
 }

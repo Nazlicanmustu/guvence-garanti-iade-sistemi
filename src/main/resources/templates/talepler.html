@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Taleplerim - Güvence</title>
+</head>
+<body>
+<h1>Taleplerim</h1>
+
+<p><a th:href="@{/}">Ürünlerime dön</a></p>
+<p th:if="${param.hata}" style="color: red;">Talep kaydedilemedi. Gerekçeyi veya fotoğrafı kontrol edin.</p>
+
+<h2>Yeni talep oluştur</h2>
+<form th:action="@{/talepler}" method="post" enctype="multipart/form-data">
+    <p>
+        <label>Ürün:
+            <select name="urunId" required>
+                <option value="">Ürün seçin</option>
+                <option th:each="urun : ${urunler}"
+                        th:value="${urun.id}"
+                        th:text="${urun.ad + ' - ' + urun.firma.ad}">
+                </option>
+            </select>
+        </label>
+    </p>
+
+    <p>
+        <label>Talep türü:
+            <select name="tur" required>
+                <option value="IADE">İade</option>
+                <option value="DEGISIM">Değişim</option>
+                <option value="ONARIM">Onarım</option>
+            </select>
+        </label>
+    </p>
+
+    <p>
+        <label>Gerekçe:<br>
+            <textarea name="gerekce" maxlength="1000" required></textarea>
+        </label>
+    </p>
+
+    <p>
+        <label>Fotoğraf (isteğe bağlı, JPG veya PNG, en fazla 1 MB):
+            <input type="file" name="fotograf" accept="image/jpeg,image/png">
+        </label>
+    </p>
+
+    <button type="submit">Talebi gönder</button>
+</form>
+
+<h2>Oluşturduğum talepler</h2>
+<ul>
+    <li th:each="talep : ${talepler}">
+        <span th:text="${talep.urun.ad}"></span> —
+        <span th:text="${talep.tur}"></span> —
+        <span th:text="${talep.olusturmaTarihi}"></span> —
+        <span th:text="${talep.durum}"></span> —
+        <span th:text="${talep.gerekce}"></span>
+        <p th:if="${talep.firmaNotu}">
+            Firma yanıtı: <span th:text="${talep.firmaNotu}"></span>
+        </p>
+        <img th:if="${talep.fotograf}" th:src="${talep.fotograf}"
+             alt="Talep fotoğrafı" width="180">
+    </li>
+</ul>
+</body>
+</html>

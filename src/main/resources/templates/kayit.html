@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Kayıt ol - Güvence</title>
+</head>
+<body>
+<h1>Kullanıcı kaydı</h1>
+
+<p th:if="${hata}" th:text="${hata}"></p>
+
+<form th:action="@{/kayit}" method="post">
+    <p>
+        <label>Kullanıcı adı:
+            <input type="text" name="kullaniciAdi" minlength="3" maxlength="30" required>
+        </label>
+    </p>
+    <p>
+        <label>E-posta:
+            <input type="email" name="eposta" required>
+        </label>
+    </p>
+    <p>
+        <label>Şifre:
+            <input type="password" name="sifre" minlength="8" required>
+        </label>
+    </p>
+    <button type="submit">Kayıt ol</button>
+</form>
+
+<p><a th:href="@{/giris}">Zaten hesabım var</a></p>
+</body>
+</html>

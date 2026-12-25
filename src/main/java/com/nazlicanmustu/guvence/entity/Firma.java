@@ -1,4 +1,4 @@
-package com.nazlicanmustu.guvence;
+package com.nazlicanmustu.guvence.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

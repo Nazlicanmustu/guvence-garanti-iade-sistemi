@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Giriş - Güvence</title>
+</head>
+<body>
+<h1>Güvence'ye giriş</h1>
+
+<p th:if="${param.error}">E-posta veya şifre hatalı.</p>
+<p th:if="${param.logout}">Çıkış yapıldı.</p>
+
+<form th:action="@{/giris}" method="post">
+    <p>
+        <label>Kullanıcı adı:
+            <input type="text" name="kullaniciAdi" required>
+        </label>
+    </p>
+    <p>
+        <label>Şifre:
+            <input type="password" name="password" required>
+        </label>
+    </p>
+    <button type="submit">Giriş yap</button>
+</form>
+
+<p><a th:href="@{/kayit}">Müşteri hesabı oluştur</a></p>
+<p>Eski hesaplar geçiş tamamlanana kadar e-posta ile de giriş yapabilir.</p>
+</body>
+</html>

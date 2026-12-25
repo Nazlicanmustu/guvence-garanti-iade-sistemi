@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Firma talepleri - Güvence</title>
+</head>
+<body>
+<h1 th:text="${firma.ad + ' - Gelen Talepler'}"></h1>
+
+<ul>
+    <li th:each="talep : ${talepler}">
+        <p>
+            Müşteri: <span th:text="${talep.urun.kullanici.kullaniciAdi}"></span><br>
+            İletişim e-postası: <span th:text="${talep.urun.kullanici.eposta}"></span><br>
+            Ürün: <span th:text="${talep.urun.ad}"></span><br>
+            Tür: <span th:text="${talep.tur}"></span><br>
+            Tarih: <span th:text="${talep.olusturmaTarihi}"></span><br>
+            Gerekçe: <span th:text="${talep.gerekce}"></span><br>
+            Durum: <span th:text="${talep.durum}"></span>
+        </p>
+        <img th:if="${talep.fotograf}" th:src="${talep.fotograf}"
+             alt="Ürün fotoğrafı" width="180">
+
+        <form th:action="@{/firma/talepler/durum}" method="post">
+            <input type="hidden" name="talepId" th:value="${talep.id}">
+
+            <label>Yeni durum:
+                <select name="durum">
+                    <option value="INCELEMEDE">İnceleniyor</option>
+                    <option value="EK_BELGE">Ek belge istendi</option>
+                    <option value="KABUL">Kabul edildi</option>
+                    <option value="RED">Reddedildi</option>
+                </select>
+            </label>
+
+            <p>
+                <label>Firmadan yanıt (isteğe bağlı):<br>
+                    <textarea name="firmaNotu" maxlength="500"
+                              th:text="${talep.firmaNotu}"></textarea>
+                </label>
+            </p>
+
+            <button type="submit">Durumu güncelle</button>
+        </form>
+        <hr>
+    </li>
+</ul>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Çıkış yap</button>
+</form>
+</body>
+</html>
